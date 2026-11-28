@@ -1,43 +1,48 @@
 import { useState, useContext } from "react";
-import { IonPage, IonContent, IonInput, IonButton } from "@ionic/react";
-import { useNavigate } from "react-router-dom";
+import { IonPage, IonContent, IonInput, IonButton, IonText } from "@ionic/react";
+import { useHistory } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const history = useHistory();
   const { login } = useContext(AuthContext);
 
   const handleLogin = async () => {
-    try {
-      await login(email, password);
-      navigate("/contacts");
-    } catch (error) {
-      alert("Error al iniciar sesión: " + error.message);
-    }
+    const { error } = await login(email, password);
+    if (error) return setError(error.message);
+    history.push("/tareas");
   };
 
   return (
     <IonPage>
       <IonContent className="ion-padding">
-        <h1>Login</h1>
+        <h1>Iniciar sesión</h1>
+
         <IonInput
           placeholder="Email"
-          type="email"
           value={email}
           onIonInput={(e) => setEmail(e.detail.value)}
         />
         <IonInput
-          placeholder="Password"
+          placeholder="Contraseña"
           type="password"
           value={password}
           onIonInput={(e) => setPassword(e.detail.value)}
         />
+
+        {error && (
+          <IonText color="danger">
+            <p>{error}</p>
+          </IonText>
+        )}
+
         <IonButton expand="block" onClick={handleLogin}>
-          Login
+          Ingresar
         </IonButton>
-        <IonButton expand="block" fill="clear" onClick={() => navigate("/register")}>
+        <IonButton expand="block" fill="clear" routerLink="/register">
           Crear cuenta
         </IonButton>
       </IonContent>
