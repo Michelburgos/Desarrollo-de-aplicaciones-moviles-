@@ -1,16 +1,12 @@
 import { useState, useEffect } from "react";
-import { Haptics, ImpactStyle, NotificationType, } from "@capacitor/haptics";
+import { Capacitor } from "@capacitor/core";
+import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 
 export const useHaptics = () => {
   const [isAvailable, setIsAvailable] = useState(true);
 
   const checkAvailability = async () => {
-    try {
-      await Haptics.impact({ style: ImpactStyle.Light });
-      setIsAvailable(true);
-    } catch (err) {
-      setIsAvailable(false);
-    }
+    setIsAvailable(Capacitor.isPluginAvailable("Haptics"));
   };
 
   useEffect(() => {
@@ -26,9 +22,7 @@ export const useHaptics = () => {
       heavy: ImpactStyle.Heavy,
     };
 
-    await Haptics.impact({
-      style: map[style] || ImpactStyle.Medium,
-    });
+    await Haptics.impact({ style: map[style] || ImpactStyle.Medium });
   };
 
   const notify = async (type = "success") => {
@@ -51,24 +45,8 @@ export const useHaptics = () => {
     await Haptics.vibrate({ duration });
   };
 
-  const selectionStart = async () => {
-    if (!isAvailable) return;
-    await Haptics.selectionStart();
-  };
-
-  const selectionChanged = async () => {
-    if (!isAvailable) return;
-    await Haptics.selectionChanged();
-  };
-
-  const selectionEnd = async () => {
-    if (!isAvailable) return;
-    await Haptics.selectionEnd();
-  };
-
   return {
     isAvailable,
     impact, notify, vibrate,
-    selectionStart, selectionChanged, selectionEnd,
   };
 };

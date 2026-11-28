@@ -4,7 +4,6 @@ import { Motion } from "@capacitor/motion";
 export const useAccelerometer = ({
   threshold = 20, interval = 100, shakeDelay = 1000,
 } = {}) => {
-
   const [acceleration, setAcceleration] = useState({ x: 0, y: 0, z: 0 });
   const [magnitude, setMagnitude] = useState(0);
   const [isShaking, setIsShaking] = useState(false);

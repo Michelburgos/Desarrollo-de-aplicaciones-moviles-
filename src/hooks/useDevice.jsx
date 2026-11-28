@@ -20,7 +20,6 @@ export const useDevice = () => {
       setBattery(batteryInfo);
       setInfo(deviceInfo);
       setDeviceId(id.identifier);
-
     } catch (err) {
       setError(err);
     } finally {

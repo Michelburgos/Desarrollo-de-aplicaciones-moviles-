@@ -1,0 +1,6 @@
+@import "leaflet/dist/leaflet.css";
+
+.map-container {
+  height: 320px;
+  width: 100%;
+}

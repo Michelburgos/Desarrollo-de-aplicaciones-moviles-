@@ -21,33 +21,50 @@ import "@ionic/react/css/display.css";
 /* Theme variables */
 import "./theme/variables.css";
 
-import Home from "./pages/Home";
-import GeolocationPage from "./pages/GeolocationPage";
-import CameraPage from "./pages/CameraPage";
-import AccelerometerPage from "./pages/AccelerometerPage";
-import DevicePage from "./pages/DevicePage";
-import HapticsPage from "./pages/HapticsPage";
-import FilesystemPage from "./pages/FilesystemPage";
-import LocalNotificationsPage from "./pages/LocalNotificationsPage";
-import PushNotificationsPage from "./pages/PushNotificationsPage";
+import { IonApp, IonIcon, IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs, setupIonicReact } from "@ionic/react";
+import { cameraOutline, mapOutline, timeOutline } from "ionicons/icons";
+import { Redirect, Route } from "react-router-dom";
+import MapPage from "./pages/MapPage";
+import HistoryPage from "./pages/HistoryPage";
+import PhotoPage from "./pages/PhotoPage";
+
 
 setupIonicReact();
 
 const App = () => (
   <IonApp>
     <IonReactRouter>
-      <IonRouterOutlet>
-        <Route path="/home" element={<Home />} />
-        <Route path="/geolocation" element={<GeolocationPage />} />
-        <Route path="/camera" element={<CameraPage />} />
-        <Route path="/accelerometer" element={<AccelerometerPage />} />
-        <Route path="/device" element={<DevicePage />} />
-        <Route path="/haptics" element={<HapticsPage />} />
-        <Route path="/filesystem" element={<FilesystemPage />} />
-        <Route path="/local-notifications" element={<LocalNotificationsPage />} />
-        <Route path="/push-notifications" element={<PushNotificationsPage />} />
-        <Route path="/" element={<Navigate to="/home" replace />} />
-      </IonRouterOutlet>
+      <IonTabs>
+        <IonRouterOutlet>
+          <Route exact path="/mapa">
+            <MapPage />
+          </Route>
+          <Route exact path="/historial">
+            <HistoryPage />
+          </Route>
+          <Route exact path="/foto">
+            <PhotoPage />
+          </Route>
+          <Route exact path="/">
+            <Redirect to="/mapa" />
+          </Route>
+        </IonRouterOutlet>
+
+        <IonTabBar slot="bottom">
+          <IonTabButton tab="mapa" href="/mapa">
+            <IonIcon icon={mapOutline} />
+            <IonLabel>Mapa</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="historial" href="/historial">
+            <IonIcon icon={timeOutline} />
+            <IonLabel>Historial</IonLabel>
+          </IonTabButton>
+          <IonTabButton tab="foto" href="/foto">
+            <IonIcon icon={cameraOutline} />
+            <IonLabel>Foto</IonLabel>
+          </IonTabButton>
+        </IonTabBar>
+      </IonTabs>
     </IonReactRouter>
   </IonApp>
 );

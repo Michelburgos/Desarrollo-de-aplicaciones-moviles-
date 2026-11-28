@@ -1,10 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  LocalNotifications,
-} from "@capacitor/local-notifications";
-
-// Android exige que el id sea un entero de 32 bits (Date.now() es demasiado grande)
-const newId = () => Math.floor(Date.now() % 2147483647);
+import { LocalNotifications } from "@capacitor/local-notifications";
 
 export const useLocalNotifications = () => {
   const [permission, setPermission] = useState(null);
@@ -30,7 +25,7 @@ export const useLocalNotifications = () => {
   };
 
   const sendNotification = async ({
-    id = newId(),
+    id = Math.floor(Date.now() / 1000), // Android exige un entero de 32 bits
     title = "Notificación",
     body = "Mensaje",
   }) => {
@@ -50,7 +45,7 @@ export const useLocalNotifications = () => {
   };
 
   const scheduleNotification = async ({
-    id = newId(),
+    id = Math.floor(Date.now() / 1000),
     title = "Recordatorio",
     body = "Tienes algo pendiente",
     seconds = 5,
@@ -84,7 +79,6 @@ export const useLocalNotifications = () => {
   };
 
   useEffect(() => {
-    // addListener devuelve una Promise: hay que esperarla para poder hacer remove()
     const listener = LocalNotifications.addListener(
       "localNotificationActionPerformed",
       (notification) => {
@@ -93,7 +87,7 @@ export const useLocalNotifications = () => {
     );
 
     return () => {
-      listener.then((l) => l.remove());
+      listener.remove();
     };
   }, []);
 

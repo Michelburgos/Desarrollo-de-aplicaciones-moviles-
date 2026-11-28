@@ -3,20 +3,16 @@ import { Camera, CameraResultType } from "@capacitor/camera";
 
 export const useCamera = () => {
   const [photo, setPhoto] = useState(null);
-  const [error, setError] = useState(null);
 
   const takePhoto = async () => {
-    try {
-      const image = await Camera.getPhoto({
-        quality: 90,
-        resultType: CameraResultType.Uri,
-      });
+    const image = await Camera.getPhoto({
+      quality: 90,
+      resultType: CameraResultType.Uri,
+    });
 
-      setPhoto(image.webPath);
-    } catch (err) {
-      setError(err);
-    }
+    setPhoto(image.webPath);
+    return image.webPath;
   };
 
-  return { photo, error, takePhoto };
+  return { photo, takePhoto };
 };

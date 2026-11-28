@@ -2,16 +2,18 @@ import { useState } from "react";
 import { Geolocation } from "@capacitor/geolocation";
 
 export const useGeolocation = () => {
-  const [position, setPosition] = useState(null);
+  const [currentPosition, setCurrentPosition] = useState(null);
   const [watchId, setWatchId] = useState(null);
   const [error, setError] = useState(null);
 
   const getCurrentLocation = async () => {
     try {
       const pos = await Geolocation.getCurrentPosition();
-      setPosition(pos.coords);
+      setCurrentPosition(pos.coords);
+      return pos.coords;
     } catch (err) {
       setError(err);
+      return null;
     }
   };
 
@@ -23,7 +25,7 @@ export const useGeolocation = () => {
           setError(err);
           return;
         }
-        setPosition(pos.coords);
+        setCurrentPosition(pos.coords);
       }
     );
     setWatchId(id);
@@ -37,7 +39,8 @@ export const useGeolocation = () => {
   };
 
   return {
-    position, error,
+    currentPosition, error,
+    isTracking: watchId !== null,
     getCurrentLocation,
     startTracking, stopTracking,
   };

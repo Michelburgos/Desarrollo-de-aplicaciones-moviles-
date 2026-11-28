@@ -116,30 +116,7 @@ export const useFilesystem = () => {
 
       return true;
     } catch (err) {
-      setError(err);
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const deleteDir = async ({
-    path,
-    directory = Directory.Documents,
-    recursive = true,
-  }) => {
-    try {
-      setLoading(true);
-
-      await Filesystem.rmdir({
-        path,
-        directory,
-        recursive,
-      });
-
-      return true;
-    } catch (err) {
-      setError(err);
+      // si la carpeta ya existe no es un error real
       return false;
     } finally {
       setLoading(false);
@@ -148,8 +125,7 @@ export const useFilesystem = () => {
 
   return {
     loading, error,
-    writeFile, readFile,
-    deleteFile, listFiles,
-    createDir, deleteDir
+    writeFile, readFile, deleteFile,
+    listFiles, createDir,
   };
 };
