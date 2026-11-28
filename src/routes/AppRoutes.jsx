@@ -1,10 +1,10 @@
 import { useContext } from "react";
 import { IonRouterOutlet } from "@ionic/react";
-import { Redirect, Route } from "react-router-dom";
+import { Navigate, Route } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
-import Tareas from "../pages/Tareas";
+import MapPage from "../pages/MapPage";
 
 const AppRoutes = () => {
   const { user, loading } = useContext(AuthContext);
@@ -13,18 +13,13 @@ const AppRoutes = () => {
 
   return (
     <IonRouterOutlet>
-      <Route exact path="/login">
-        <Login />
-      </Route>
-      <Route exact path="/register">
-        <Register />
-      </Route>
-      <Route exact path="/tareas">
-        {user ? <Tareas /> : <Redirect to="/login" />}
-      </Route>
-      <Route exact path="/">
-        <Redirect to="/tareas" />
-      </Route>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route
+        path="/mapa"
+        element={user ? <MapPage /> : <Navigate to="/login" replace />}
+      />
+      <Route path="/" element={<Navigate to="/mapa" replace />} />
     </IonRouterOutlet>
   );
 };

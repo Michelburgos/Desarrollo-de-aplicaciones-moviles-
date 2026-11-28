@@ -1,52 +1,76 @@
 import { useState, useContext } from "react";
-import { IonPage, IonContent, IonInput, IonButton, IonText } from "@ionic/react";
-import { useHistory } from "react-router-dom";
+import { IonIcon } from "@ionic/react";
+import { lockClosed, mail } from "ionicons/icons";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import AuthShell from "../components/AuthShell";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const history = useHistory();
+  const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
   const { login } = useContext(AuthContext);
 
   const handleLogin = async () => {
+    setBusy(true);
+    setError("");
     const { error } = await login(email, password);
-    if (error) return setError(error.message);
-    history.push("/tareas");
+    setBusy(false);
+    if (error) {
+      return setError(
+        error.message.includes("Invalid login")
+          ? "Correo o contraseña incorrectos"
+          : error.message
+      );
+    }
+    navigate("/mapa");
   };
 
   return (
-    <IonPage>
-      <IonContent className="ion-padding">
-        <h1>Iniciar sesión</h1>
+    <AuthShell modo="login">
+      <div className="field">
+        <label htmlFor="email">Correo institucional</label>
+        <div className="input-wrap">
+          <IonIcon icon={mail} />
+          <input
+            id="email"
+            className="input"
+            type="email"
+            placeholder="tu@universidad.edu"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+        </div>
+      </div>
 
-        <IonInput
-          placeholder="Email"
-          value={email}
-          onIonInput={(e) => setEmail(e.detail.value)}
-        />
-        <IonInput
-          placeholder="Contraseña"
-          type="password"
-          value={password}
-          onIonInput={(e) => setPassword(e.detail.value)}
-        />
+      <div className="field">
+        <label htmlFor="password">Contraseña</label>
+        <div className="input-wrap">
+          <IonIcon icon={lockClosed} />
+          <input
+            id="password"
+            className="input"
+            type="password"
+            placeholder="Mínimo 6 caracteres"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+      </div>
 
-        {error && (
-          <IonText color="danger">
-            <p>{error}</p>
-          </IonText>
-        )}
+      {error && (
+        <div className="alert">
+          <p>{error}</p>
+        </div>
+      )}
 
-        <IonButton expand="block" onClick={handleLogin}>
-          Ingresar
-        </IonButton>
-        <IonButton expand="block" fill="clear" routerLink="/register">
-          Crear cuenta
-        </IonButton>
-      </IonContent>
-    </IonPage>
+      <button className="btn btn-brand btn-block" disabled={busy} onClick={handleLogin}>
+        {busy && <span className="spin" />}
+        Entrar
+      </button>
+    </AuthShell>
   );
 }
 

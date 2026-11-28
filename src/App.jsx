@@ -2,7 +2,7 @@ import { IonApp, setupIonicReact } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
 import AppRoutes from "./routes/AppRoutes";
 
-/* Core CSS required for Ionic components to work properly */
+/* CSS base de Ionic */
 import "@ionic/react/css/core.css";
 import "@ionic/react/css/normalize.css";
 import "@ionic/react/css/structure.css";
@@ -13,8 +13,9 @@ import "@ionic/react/css/text-alignment.css";
 import "@ionic/react/css/text-transformation.css";
 import "@ionic/react/css/flex-utils.css";
 import "@ionic/react/css/display.css";
-import "./theme/variables.css";
 
+/* Tu tema (siempre al final) */
+import "./theme.css";
 
 setupIonicReact();
 

@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --radius: 20px;
+
+  --background: #f3f7fa;
+  --foreground: #0c1d40;
+  --card: #ffffff;
+  --primary: #102e6a;
+  --muted: #ecf1f5;
+  --muted-foreground: #5e6a7a;
+  --accent: #04c5b5;
+  --accent-soft: #d2f8f2;
+  --warning: #f6922e;
+  --warning-soft: #ffeed6;
+  --info-soft: #e0ecff;
+  --destructive: #e62b34;
+  --border: #dfe5eb;
+  --input: #dfe5eb;
+
+  --cat-obstaculo: #ef7926;
+  --cat-infra: #00b1a3;
+  --cat-otro: #305eb7;
+
+  --gradient-brand: linear-gradient(140deg, #102e6a, #0081a5 60%, #04c5b5);
+  --gradient-soft: linear-gradient(180deg, #d0f7f9, #f8fafd);
+  --shadow-soft: 0 8px 24px -12px rgba(16, 46, 106, 0.28);
+  --shadow-float: 0 14px 30px -10px rgba(16, 46, 106, 0.42);
+
+  /* Puente con Ionic */
+  --ion-font-family: var(--font-sans);
+  --ion-background-color: var(--background);
+  --ion-text-color: var(--foreground);
+  --ion-color-primary: var(--primary);
+  --ion-color-primary-contrast: #ffffff;
+}
+
+html, body { font-family: var(--font-sans); color: var(--foreground); }
+button, input, textarea { font-family: inherit; }
+ion-content { --background: var(--background); }
+h1, h2, h3 { font-family: var(--font-sans); }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn .ico { font-size: 18px; }
+.btn-brand { background-image: var(--gradient-brand); color: #fff; box-shadow: var(--shadow-float); }
+.btn-outline { background: var(--card); color: var(--primary); border: 1px solid var(--border); }
+.btn-ghost { background: transparent; color: var(--muted-foreground); }
+.btn-block { width: 100%; }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 12px; }
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Campos ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label { font-size: 14px; font-weight: 500; }
+.input-wrap { position: relative; }
+.input-wrap > ion-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 14px 0 40px;
+  border-radius: 12px;
+  border: 1px solid var(--input);
+  background: var(--card);
+  font-size: 15px;
+  color: var(--foreground);
+  outline: none;
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(4, 197, 181, 0.2); }
+
+/* ---------- Avisos ---------- */
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(230, 43, 52, 0.2);
+  background: rgba(230, 43, 52, 0.05);
+  color: var(--destructive);
+  font-size: 14px;
+}
+.alert p { margin: 0; flex: 1; }
+.notice {
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--primary);
+  font-size: 14px;
+}
+
+/* ---------- Login / Registro ---------- */
+.auth {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top, 0px) + 56px) 24px 40px;
+  background-image: var(--gradient-soft);
+}
+.auth-hero { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.brand-title {
+  margin: 20px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+.brand-title span { color: var(--accent); }
+.auth-hero p { margin: 4px 0 0; font-size: 14px; color: var(--muted-foreground); }
+.auth-card {
+  margin-top: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--muted);
+}
+.tab {
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.tab.active { background: var(--card); color: var(--primary); box-shadow: var(--shadow-soft); }
+.auth-form { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Logo ---------- */
+.logo {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background-image: var(--gradient-brand);
+  box-shadow: var(--shadow-float);
+  flex-shrink: 0;
+}
+
+/* ---------- Tarjetas de datos (clima) ---------- */
+.datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.dato {
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.dato-ico {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.tone-warn { background: var(--warning-soft); color: var(--warning); }
+.tone-accent { background: var(--accent-soft); color: var(--accent); }
+.tone-info { background: var(--info-soft); color: var(--primary); }
+.dato b { display: block; margin-top: 8px; font-size: 16px; color: var(--primary); min-height: 24px; }
+.dato small { font-size: 11px; color: var(--muted-foreground); }
