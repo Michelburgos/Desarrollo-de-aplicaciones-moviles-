@@ -1,19 +1,8 @@
-import { useContext } from "react";
-import { Route, Navigate, useLocation } from "react-router-dom";
-import {
-  IonApp, IonRouterOutlet, IonTabs, IonTabBar, IonTabButton,
-  IonIcon, IonLabel, setupIonicReact,
-} from "@ionic/react";
+import { IonApp, IonRouterOutlet, setupIonicReact } from "@ionic/react";
 import { IonReactRouter } from "@ionic/react-router";
-import { peopleOutline, checkboxOutline, nutritionOutline } from "ionicons/icons";
+import { Redirect, Route } from "react-router-dom";
+import Home from "./pages/Home";
 
-import { AuthProvider, AuthContext } from "./context/AuthContext";
-import ProtectedRoute from "./components/ProtectedRoute";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Contacts from "./pages/Contacts";
-import Tasks from "./pages/Tasks";
-import Frutas from "./pages/Frutas";
 
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/react/css/core.css";
@@ -30,50 +19,18 @@ import "./theme/variables.css";
 
 setupIonicReact();
 
-const AppTabs = () => {
-  const { user } = useContext(AuthContext);
-  const { pathname } = useLocation();
-
-  
-  const showTabBar =
-    !!user && pathname !== "/login" && pathname !== "/register";
-
-  return (
-    <IonTabs>
-      <IonRouterOutlet>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/contacts" element={<ProtectedRoute><Contacts /></ProtectedRoute>} />
-        <Route path="/tasks" element={<ProtectedRoute><Tasks /></ProtectedRoute>} />
-        <Route path="/fruits" element={<ProtectedRoute><Frutas /></ProtectedRoute>} />
-        <Route path="/" element={<Navigate to="/contacts" replace />} />
-      </IonRouterOutlet>
-
-      <IonTabBar slot="bottom" style={{ display: showTabBar ? "flex" : "none" }}>
-        <IonTabButton tab="contacts" href="/contacts">
-          <IonIcon icon={peopleOutline} />
-          <IonLabel>Contactos</IonLabel>
-        </IonTabButton>
-        <IonTabButton tab="tasks" href="/tasks">
-          <IonIcon icon={checkboxOutline} />
-          <IonLabel>Tareas</IonLabel>
-        </IonTabButton>
-        <IonTabButton tab="fruits" href="/fruits">
-          <IonIcon icon={nutritionOutline} />
-          <IonLabel>Frutas</IonLabel>
-        </IonTabButton>
-      </IonTabBar>
-    </IonTabs>
-  );
-};
-
 const App = () => (
   <IonApp>
-    <AuthProvider>
-      <IonReactRouter>
-        <AppTabs />
-      </IonReactRouter>
-    </AuthProvider>
+    <IonReactRouter>
+      <IonRouterOutlet>
+        <Route exact path="/home">
+          <Home />
+        </Route>
+        <Route exact path="/">
+          <Redirect to="/home" />
+        </Route>
+      </IonRouterOutlet>
+    </IonReactRouter>
   </IonApp>
 );
 
